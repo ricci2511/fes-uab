@@ -9,8 +9,6 @@
 # components x i y amb sqrt(x * x + y * y).
 # Entrada: x = 3.0, y = 4.0. Sortida esperada: 5.0.
 # Cas límit: x = 0.0, y = 0.0 ha de donar 0.0.
-x = 3.0
-y = 4.0
 # TODO: escriu les importacions i els càlculs.
 # SOLUCIÓ AL FINAL
 
@@ -20,8 +18,6 @@ y = 4.0
 # Entrades següents. Sortides esperades en el mateix ordre:
 # [263.15, 273.15, 298.15] i [0.0, 3.3, 5.0].
 # Amb una llista buida, el resultat corresponent ha de ser [].
-temperatures = [-10.0, 0.0, 25.0]
-tensions_mv = [0, 3300, 5000]
 # TODO: obtén i mostra dues llistes amb les conversions.
 # SOLUCIÓ AL FINAL
 
@@ -30,7 +26,6 @@ tensions_mv = [0, 3300, 5000]
 # Crea un diccionari de mitjanes amb els mateixos identificadors que dades.
 # Sortida esperada: {'T1': 21.0, 'T2': 18.0, 'T3': None}.
 # El mòdul sensors ja defineix el tractament de la llista buida.
-dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # TODO: reutilitza la funció importada per a cada sensor.
 # SOLUCIÓ AL FINAL
 
@@ -45,9 +40,14 @@ dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
 # Protegeix TOTES les demostracions del fitxer amb __name__ == '__main__'.
 # En importar el fitxer no s'ha de mostrar cap sortida.
 # TODO: reorganitza les demostracions dels exercicis 1–3 dins de main().
-if __name__ == "__main__":
+def informe_sensor(nom, lectures):
+   return {'nom': nom, 'nombre': len(lectures), 'mitjana': mitjana(lectures)}
+
+def main():
     # Exercisi 1
     import math as matematiques
+    x = 3.0
+    y = 4.0
     magnitude = matematiques.sqrt(x*x+y*y)
     print(magnitude)
     x = 0.0; y =0.0
@@ -56,6 +56,8 @@ if __name__ == "__main__":
 
     # Exercisi 2
     import conversions as conv
+    temperatures = [-10.0, 0.0, 25.0]
+    tensions_mv = [0, 3300, 5000]
     temperatures_k = []
     for t in temperatures: temperatures_k.append(conv.celsius_a_kelvin(t))
     print(f'Temperatures en Kelvin: {temperatures_k}')
@@ -65,12 +67,13 @@ if __name__ == "__main__":
 
     # Exercisi 3
     from sensors import mitjana
+    dades = {"T1": [20.0, 22.0], "T2": [18.0], "T3": []}
     mitjanes = {}
     for k, v in dades.items():
         mitjanes[k] = mitjana(v)
     print(mitjanes)
 
     # Exercisi 4
-    def informe_sensor(nom, lectures):
-       return {'nom': nom, 'nombre': len(lectures), 'mitjana': mitjana(lectures)}
     print(informe_sensor('T5', [23.0, 15.0, 18.0, 15.5]))
+
+if __name__ == "__main__": main()
